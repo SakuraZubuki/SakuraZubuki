@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="620" height="64" viewBox="0 0 620 64" role="img" aria-labelledby="hello">
-  <title id="hello">Hello, I'm SakuraZubuki! 你好，欢迎来到我的小站！祝你今天的代码一次跑通！</title>
+  <title id="hello">你好，欢迎来到我的世界！ 谁也没有见过风，更别说你和我了。 谁也没有见过爱情，直到有花束抛向自己。</title>
   <style>
-    text { fill: #b44267; font-weight: 600; }
-    .en { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 26px; }
-    .zh { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 28px; }
+    text {
+      fill: #b44267; font-weight: 600; font-size: 27px;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
     .caret { fill: #e86685; }
-    .type { transform: translateX(384px); }
-    .latin { --count: 24; }
-    .han { --count: 12; }
+    .type { transform: translateX(var(--distance)); }
+    .welcome { --count: 12; --distance: 384px; }
+    .wind { --count: 16; --distance: 480px; }
+    .bouquet { --count: 19; --distance: 532px; }
     @media (prefers-color-scheme: dark) {
       text { fill: #ffb5cc; }
       .caret { fill: #ff92b2; }
@@ -16,7 +18,7 @@
     /* The clipping edge and caret advance together, one character at a time. */
     @keyframes type {
       0% { transform: translateX(0); }
-      42%, 82% { transform: translateX(384px); }
+      42%, 82% { transform: translateX(var(--distance)); }
       98%, 100% { transform: translateX(0); }
     }
     @keyframes show {
@@ -28,41 +30,50 @@
       47%, 57%, 67%, 77% { opacity: 0; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      /* Start at “Hello,” so even a first-frame preview has a greeting. */
-      svg { --start: -0.54s; }
-      .type { animation: type 5s steps(var(--count), end) var(--start) infinite; }
-      .line { animation: show 15s step-end var(--start) infinite; }
-      .second { animation-delay: calc(5s + var(--start)); }
-      .third { animation-delay: calc(10s + var(--start)); }
-      .caret { animation: blink 5s step-end var(--start) infinite; }
+      /* Show the opening greeting in the first frame. */
+      svg { --start: -0.65s; }
+      .type { animation: type 6s steps(var(--count), end) var(--start) infinite; }
+      .line { animation: show 18s step-end var(--start) infinite; }
+      .second { animation-delay: calc(6s + var(--start)); }
+      .third { animation-delay: calc(12s + var(--start)); }
+      .caret { animation: blink 6s step-end var(--start) infinite; }
     }
   </style>
   <defs>
-    <clipPath id="english"><rect class="type latin" x="-384" width="384" height="64"/></clipPath>
-    <clipPath id="chinese"><rect class="type han" x="-384" width="384" height="64"/></clipPath>
+    <clipPath id="welcome-mask"><rect class="type welcome" x="-384" width="384" height="64"/></clipPath>
+    <clipPath id="wind-mask"><rect class="type wind" x="-480" width="480" height="64"/></clipPath>
+    <clipPath id="bouquet-mask"><rect class="type bouquet" x="-532" width="532" height="64"/></clipPath>
     <g id="heart">
       <path d="M0 9C-3 6-10 2-10-3C-10-9-3-10 0-5C3-10 10-9 10-3C10 2 3 6 0 9Z"/>
       <path d="M-7-3 Q-7-5-5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
     </g>
     <path id="sparkle" d="M0-6 Q1-1 5 0 Q1 1 0 6 Q-1 1-5 0 Q-1-1 0-6"/>
     <rect id="cursor" class="caret" x="2" y="17" width="2.5" height="30" rx="1.25"/>
+    <g id="left">
+      <use xlink:href="#heart" fill="#fb8292" transform="translate(-23 32) rotate(-13)"/>
+      <use xlink:href="#sparkle" fill="#c6a0e6" transform="translate(-37 20)"/>
+    </g>
+    <g id="right">
+      <use xlink:href="#heart" fill="#c6a0e6" transform="translate(23 32) rotate(13)"/>
+      <use xlink:href="#sparkle" fill="#fb8292" transform="translate(37 20)"/>
+    </g>
   </defs>
-  <use xlink:href="#heart" fill="#fb8292" transform="translate(87 32) rotate(-13)"/>
-  <use xlink:href="#sparkle" fill="#c6a0e6" transform="translate(68 22)"/>
-  <use xlink:href="#heart" fill="#c6a0e6" transform="translate(533 32) rotate(13)"/>
-  <use xlink:href="#sparkle" fill="#fb8292" transform="translate(552 22)"/>
-  <g transform="translate(118 0)">
-    <g class="line">
-      <text class="en" clip-path="url(#english)" y="41" textLength="384" lengthAdjust="spacingAndGlyphs">Hello, I'm SakuraZubuki!</text>
-      <use class="type latin" xlink:href="#cursor"/>
-    </g>
-    <g class="line second" opacity="0">
-      <text class="zh" lang="zh-CN" clip-path="url(#chinese)" y="42" x="0 32 64 96 128 160 192 224 256 288 320 352">你好，欢迎来到我的小站！</text>
-      <use class="type han" xlink:href="#cursor"/>
-    </g>
-    <g class="line third" opacity="0">
-      <text class="zh" lang="zh-CN" clip-path="url(#chinese)" y="42" x="0 32 64 96 128 160 192 224 256 288 320 352">祝你今天的代码一次跑通！</text>
-      <use class="type han" xlink:href="#cursor"/>
-    </g>
+  <g class="line" transform="translate(118 0)">
+    <use xlink:href="#left"/>
+    <text lang="zh-CN" clip-path="url(#welcome-mask)" y="42" x="0 32 64 96 128 160 192 224 256 288 320 352">你好，欢迎来到我的世界！</text>
+    <use class="type welcome" xlink:href="#cursor"/>
+    <use xlink:href="#right" x="384"/>
+  </g>
+  <g class="line second" opacity="0" transform="translate(70 0)">
+    <use xlink:href="#left"/>
+    <text lang="zh-CN" clip-path="url(#wind-mask)" y="42" x="0 30 60 90 120 150 180 210 240 270 300 330 360 390 420 450">谁也没有见过风，更别说你和我了。</text>
+    <use class="type wind" xlink:href="#cursor"/>
+    <use xlink:href="#right" x="480"/>
+  </g>
+  <g class="line third" opacity="0" transform="translate(44 0)">
+    <use xlink:href="#left"/>
+    <text lang="zh-CN" clip-path="url(#bouquet-mask)" y="42" x="0 28 56 84 112 140 168 196 224 252 280 308 336 364 392 420 448 476 504">谁也没有见过爱情，直到有花束抛向自己。</text>
+    <use class="type bouquet" xlink:href="#cursor"/>
+    <use xlink:href="#right" x="532"/>
   </g>
 </svg>
