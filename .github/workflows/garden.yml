@@ -1,0 +1,33 @@
+name: Sakura calendar
+
+on:
+  schedule:
+    - cron: '23 17 * * *'  # 01:23 in China
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/garden.py'
+      - '.github/workflows/garden.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sakura-calendar
+  cancel-in-progress: false
+
+jobs:
+  bloom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Draw flowers from the public contribution calendar
+        run: python3 scripts/garden.py
+      - name: Publish only the calendar if it changed
+        run: |
+          git add -- assets/garden.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh sakura calendar'
+          git push origin HEAD:main
