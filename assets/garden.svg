@@ -122,7 +122,7 @@
   <text x="56" y="37" class="heading">樱花贡献日历</text>
   <text x="966" y="36" text-anchor="end" class="total">50 次贡献 · 活跃 14 天</text>
   <text x="23" y="112">一</text><text x="23" y="146">三</text><text x="23" y="180">五</text>
-  <text x="24" y="232">2025.12.28 — 2026.12.30</text>
+  <text x="24" y="232">2025.12.28 — 2026.12.31</text>
   <text x="795" y="232">少</text><text x="950" y="232">多</text>
   <use xlink:href="#tile" x="835" y="225"/>
 <use xlink:href="#flower" class="level1" x="858" y="225"/>
@@ -509,6 +509,7 @@
 <use xlink:href="#tile" x="944.0" y="107"/>
 <use xlink:href="#tile" x="944.0" y="124"/>
 <use xlink:href="#tile" x="944.0" y="141"/>
+<use xlink:href="#tile" x="944.0" y="158"/>
 <g transform="translate(144.1 107)"><use xlink:href="#flower" class="level1 petal" style="--touch:0.69821s"/></g>
 <g transform="translate(144.1 141)"><use xlink:href="#flower" class="level2 petal" style="--touch:0.26231s"/></g>
 <g transform="translate(297.3 175)"><use xlink:href="#flower" class="level1 petal" style="--touch:3.05508s"/></g>
